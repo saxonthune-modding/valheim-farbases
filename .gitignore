@@ -3,3 +3,4 @@ obj/
 *.user
 Environment.props
 tools/local.env
+dist/

@@ -9,4 +9,4 @@ A Valheim mod that shows every player-built base on a server from far away, as s
 1. Put `FarBases.dll` in `BepInEx/plugins` on the server and in every player's profile.
 2. In FarLands' settings, turn off Buildings, Enabled, so the two mods don't both draw the same base.
 
-Settings are in `BepInEx/config/local.farbases.cfg`. Details are in `.rhidoc/01-notes.md`.
+Settings are in `BepInEx/config/local.farbases.cfg`. Source code and details: https://github.com/saxonthune-modding/valheim-farbases
