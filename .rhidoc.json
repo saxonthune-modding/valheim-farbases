@@ -1,0 +1,25 @@
+{
+  "root": ".rhidoc/",
+  "title": "FarBases",
+  "description": "",
+  "externalRefPaths": [
+    "AGENTS.md",
+    ".agents/skills/**/*.md"
+  ],
+  "installed": {
+    "templatesVersion": "2026.09.17",
+    "files": [
+      ".agents/skills/docs-development/SKILL.md",
+      ".agents/skills/rhidoc-cli/SKILL.md",
+      ".agents/skills/rhidoc-setup/SKILL.md",
+      ".rhidoc/00-handbook/00-index.md",
+      ".rhidoc/00-handbook/01-about.md",
+      ".rhidoc/00-handbook/02-maintenance.md",
+      ".rhidoc/00-handbook/03-conventions.md",
+      ".rhidoc/00-handbook/04-plain-language.md",
+      ".rhidoc/00-handbook/05-controlled-vocabulary.md",
+      ".rhidoc/00-handbook/06-drift.md",
+      ".rhidoc/AGENTS.md"
+    ]
+  }
+}
