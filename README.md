@@ -13,16 +13,16 @@ Settings are in `BepInEx/config/local.farbases.cfg`. Source code and details: ht
 
 ## Screenshots
 
-The same stone tower from three distances. The line under the crosshair gives the distance.
+The same stone tower, seen from further and further away. The line under the crosshair gives the distance.
 
-At 875 m, FarBases draws the tower as a small pale block on the far shore:
+At 46 m, the game draws the tower as usual:
 
-![The tower at 875 m](https://raw.githubusercontent.com/saxonthune-modding/valheim-farbases/main/docs/screenshots/tower-875m.jpg)
+![The tower at 46 m](https://raw.githubusercontent.com/saxonthune-modding/valheim-farbases/main/docs/screenshots/tower-46m.jpg)
 
-At 180 m, still drawn by FarBases:
+At 180 m, the game would no longer draw it. FarBases draws it instead, as a plain block:
 
 ![The tower at 180 m](https://raw.githubusercontent.com/saxonthune-modding/valheim-farbases/main/docs/screenshots/tower-180m.jpg)
 
-At 46 m, the game draws the real tower:
+At 875 m, the block is still there, small and pale on the far shore:
 
-![The tower at 46 m](https://raw.githubusercontent.com/saxonthune-modding/valheim-farbases/main/docs/screenshots/tower-46m.jpg)
+![The tower at 875 m](https://raw.githubusercontent.com/saxonthune-modding/valheim-farbases/main/docs/screenshots/tower-875m.jpg)
