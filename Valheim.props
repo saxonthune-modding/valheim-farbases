@@ -1,0 +1,12 @@
+<Project>
+  <!-- Where Valheim is, for the game's assemblies. Set ValheimDir in Environment.props to override the default. -->
+  <PropertyGroup Condition="'$(ValheimDir)' == '' And $([MSBuild]::IsOSPlatform('Windows'))">
+    <ValheimDir>C:\Program Files (x86)\Steam\steamapps\common\Valheim</ValheimDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ValheimDir)' == '' And $([MSBuild]::IsOSPlatform('Linux'))">
+    <ValheimDir>$(HOME)/.local/share/Steam/steamapps/common/Valheim</ValheimDir>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ValheimManaged Condition="'$(ValheimManaged)' == '' And Exists('$(ValheimDir)/valheim_Data/Managed')">$(ValheimDir)/valheim_Data/Managed</ValheimManaged>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Machine-specific paths live in Environment.props, which git ignores. Copy Environment.props.example to start. -->
+  <Import Project="Environment.props" Condition="Exists('Environment.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>FarBases</AssemblyName>
+    <RootNamespace>FarBases</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RestoreAdditionalProjectSources>https://nuget.bepinex.dev/v3/index.json</RestoreAdditionalProjectSources>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+  </ItemGroup>
+
+  <Import Project="Valheim.props" />
+
+  <ItemGroup>
+    <!-- BepInExPack Valheim ships BepInEx 5.4.23 with HarmonyX 2.9.0; these are compile-time references only. -->
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="HarmonyX" Version="2.9.0" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="assembly_valheim" HintPath="$(ValheimManaged)/assembly_valheim.dll" Private="false" />
+    <Reference Include="assembly_utils" HintPath="$(ValheimManaged)/assembly_utils.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(ValheimManaged)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ValheimManaged)/UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckValheimPath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(ValheimManaged)' == ''" Text="Valheim not found at '$(ValheimDir)'. Set ValheimDir in Environment.props (see Environment.props.example)." />
+  </Target>
+
+  <!-- Same deploy rules as TrufflePig: Debug builds go to ScriptEngine's scripts folder when ScriptsDeployDir is set,
+       Release builds to PluginDeployDir, and the copy in the other folder is deleted so BepInEx never loads two.
+       Copy then rename, because a running game maps the old DLL into memory. ServerDeployDir, when set, also gets
+       every build, for the local test server. -->
+  <Target Name="Deploy" AfterTargets="Build" Condition="'$(PluginDeployDir)' != '' Or '$(ScriptsDeployDir)' != '' Or '$(ServerDeployDir)' != ''">
+    <PropertyGroup>
+      <ToScripts>false</ToScripts>
+      <ToScripts Condition="'$(Configuration)' == 'Debug' And '$(ScriptsDeployDir)' != ''">true</ToScripts>
+      <DeployTo Condition="$(ToScripts)">$(ScriptsDeployDir)</DeployTo>
+      <DeployTo Condition="!$(ToScripts)">$(PluginDeployDir)</DeployTo>
+      <RemoveFrom Condition="$(ToScripts)">$(PluginDeployDir)</RemoveFrom>
+      <RemoveFrom Condition="!$(ToScripts)">$(ScriptsDeployDir)</RemoveFrom>
+    </PropertyGroup>
+    <ItemGroup>
+      <DeployFile Include="$(TargetPath)" />
+      <DeployFile Include="$(TargetDir)$(TargetName).pdb" Condition="$(ToScripts) And Exists('$(TargetDir)$(TargetName).pdb')" />
+    </ItemGroup>
+    <Copy Condition="'$(DeployTo)' != ''" SourceFiles="@(DeployFile)" DestinationFiles="@(DeployFile->'$(DeployTo)/%(Filename)%(Extension).tmp')" />
+    <Move Condition="'$(DeployTo)' != ''" SourceFiles="@(DeployFile->'$(DeployTo)/%(Filename)%(Extension).tmp')" DestinationFiles="@(DeployFile->'$(DeployTo)/%(Filename)%(Extension)')" OverwriteReadOnlyFiles="true" />
+    <Delete Condition="'$(RemoveFrom)' != '' And '$(DeployTo)' != ''" Files="$(RemoveFrom)/$(TargetFileName);$(RemoveFrom)/$(TargetName).pdb" />
+    <Message Condition="'$(DeployTo)' != ''" Importance="high" Text="Copied $(TargetFileName) to $(DeployTo)" />
+    <Copy Condition="'$(ServerDeployDir)' != ''" SourceFiles="$(TargetPath)" DestinationFolder="$(ServerDeployDir)" />
+    <Message Condition="'$(ServerDeployDir)' != ''" Importance="high" Text="Copied $(TargetFileName) to $(ServerDeployDir)" />
+  </Target>
+</Project>

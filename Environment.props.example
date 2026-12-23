@@ -1,0 +1,22 @@
+<!--
+  Copy this file to Environment.props and set the paths for your machine.
+  Environment.props is ignored by git. Every property is optional.
+-->
+<Project>
+  <PropertyGroup>
+    <!-- The Valheim install folder. Leave it empty to use Steam's default location. -->
+    <ValheimDir></ValheimDir>
+
+    <!-- A BepInEx plugins folder that Release builds are copied to, for example
+         <profile>/BepInEx/plugins/local-FarBases -->
+    <PluginDeployDir></PluginDeployDir>
+
+    <!-- ScriptEngine's scripts folder in the same profile, <profile>/BepInEx/scripts. With it set, Debug builds go
+         there instead of PluginDeployDir, so `sniffy reload` can load them into a running game. -->
+    <ScriptsDeployDir></ScriptsDeployDir>
+
+    <!-- The plugins folder of a local dedicated server, for example <server>/BepInEx/plugins. Every build is
+         copied there. -->
+    <ServerDeployDir></ServerDeployDir>
+  </PropertyGroup>
+</Project>
