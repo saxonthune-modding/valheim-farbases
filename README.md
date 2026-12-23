@@ -10,3 +10,19 @@ A Valheim mod that shows every player-built base on a server from far away, as s
 2. In FarLands' settings, turn off Buildings, Enabled, so the two mods don't both draw the same base.
 
 Settings are in `BepInEx/config/local.farbases.cfg`. Source code and details: https://github.com/saxonthune-modding/valheim-farbases
+
+## Screenshots
+
+The same stone tower from three distances. The line under the crosshair gives the distance.
+
+At 875 m, FarBases draws the tower as a small pale block on the far shore:
+
+![The tower at 875 m](https://raw.githubusercontent.com/saxonthune-modding/valheim-farbases/main/docs/screenshots/tower-875m.jpg)
+
+At 180 m, still drawn by FarBases:
+
+![The tower at 180 m](https://raw.githubusercontent.com/saxonthune-modding/valheim-farbases/main/docs/screenshots/tower-180m.jpg)
+
+At 46 m, the game draws the real tower:
+
+![The tower at 46 m](https://raw.githubusercontent.com/saxonthune-modding/valheim-farbases/main/docs/screenshots/tower-46m.jpg)
