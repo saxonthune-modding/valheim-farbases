@@ -115,11 +115,9 @@ Machine paths go in `Environment.props` (copy `Environment.props.example`); defa
 For hot reload with ScriptEngine (`BepInEx/scripts`), copy the `.pdb` with the DLL. A DLL without its matching `.pdb`
 stops ScriptEngine loading all scripts, and the error shows only in Unity's `Player.log`.
 
-`tools/test-server.sh` runs a local dedicated server with BepInEx in a fresh world named `FarBasesTest`. Its folder
-and port can be set in `tools/local.env` (copy `tools/local.env.example`). The server was installed with
-[DepotDownloader](https://github.com/SteamRE/DepotDownloader) 3.4.0 (anonymous, app 896660, Linux 64-bit), because
-steamcmd needs 32-bit libraries. BepInEx's `core` folder, `doorstop_libs` and `doorstop_config.ini` were copied from a
-Gale profile with BepInExPack Valheim.
+`tools/test-server.sh` runs a local dedicated server in a fresh world named `FarBasesTest`, using
+[valheim-testkit](https://github.com/saxonthune-modding/valheim-testkit) and the test profile its header describes.
+The testkit also runs a full-pack server, starts the game into a world or a server, and records benchmarks.
 
 The test plugin in `test-server/` (`FarBases.ServerTest.dll`) runs its checks only in the world `FarBasesTest`. It
 places three test bases and three objects that must be left out (one without a creator, one ship, one at dungeon
@@ -133,4 +131,5 @@ The same DLL adds two console commands for single-player worlds:
   600 m, 1 km and 2 km. Each run differs.
 - `farbases-bench [seconds]` logs frame-time statistics and which far-view mods are on.
 
-`tools/bench-monitor.sh "<profile folder>"` records the game's graphics and system memory every 2 s during benchmarks.
+The testkit's `bin/bench-monitor.sh "<profile>"` records the game's graphics and system memory every 2 s during
+benchmarks, with the `Bench ` lines `farbases-bench` logs.
